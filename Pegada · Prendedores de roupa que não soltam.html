@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pegada · Prendedores de roupa que não soltam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --blue:#2338ff; --yellow:#ffd60a; --coral:#ff5a4e; --mint:#7ce3b5;
+  --paper:#f3f6ff; --ink:#0d1240; --card:#ffffff; --line:#c9d1ff; --muted:#3b4380;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){color-scheme:dark;--paper:#0c1030;--ink:#eef1ff;--card:#151b4d;--line:#2c3590;--muted:#aab3ee}
+}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#0c1030;--ink:#eef1ff;--card:#151b4d;--line:#2c3590;--muted:#aab3ee}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 18px/1.55 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",Impact,sans-serif;font-weight:800;line-height:.95;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.btn{display:inline-block;background:var(--yellow);color:#0d1240;font:800 18px "Bricolage Grotesque",sans-serif;padding:16px 28px;border-radius:999px;text-decoration:none;border:3px solid #0d1240;box-shadow:5px 5px 0 #0d1240;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 #0d1240}
+.btn.ghost{background:transparent;color:#fff;border-color:#fff;box-shadow:none}
+
+/* hero */
+.hero{background:var(--blue);color:#fff;padding:22px 0 0;overflow:hidden}
+nav{display:flex;justify-content:space-between;align-items:center;padding-bottom:56px}
+.logo{font:800 28px "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;text-decoration:none}
+nav .btn{padding:10px 20px;font-size:16px;box-shadow:3px 3px 0 #0d1240}
+.hero h1{font-size:clamp(52px,11vw,148px);max-width:11ch}
+.hero p.lead{font-size:clamp(18px,2.4vw,23px);max-width:34ch;margin:26px 0 32px;color:#e3e7ff}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.line{position:relative;margin-top:64px;height:210px}
+.line::before{content:"";position:absolute;left:-5%;right:-5%;top:34px;height:4px;background:#fff;border-radius:4px;transform:rotate(-1.2deg)}
+.cloth{position:absolute;top:44px;width:clamp(78px,15vw,150px);transform-origin:50% 0;animation:sway 2.4s ease-in-out 3}
+.cloth svg{width:100%;height:auto;display:block;overflow:visible}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
+@media (prefers-reduced-motion:reduce){.cloth{animation:none}}
+
+/* dados */
+.facts{background:var(--yellow);color:#0d1240;border-block:4px solid #0d1240}
+.facts .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0}
+.fact{padding:26px 22px;border-right:3px solid #0d1240}
+.fact:last-child{border-right:0}
+.fact b{display:block;font:800 clamp(28px,4vw,40px)/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em}
+.fact span{font-size:16px;font-weight:600}
+@media (max-width:640px){.fact{border-right:0;border-bottom:3px solid #0d1240}.fact:last-child{border-bottom:0}}
+
+section{padding:88px 0}
+h2{font-size:clamp(38px,6.4vw,76px);max-width:14ch;margin-bottom:18px}
+.sub{max-width:46ch;color:var(--muted);margin-bottom:44px}
+
+/* benefícios */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:26px;padding:28px}
+.card:nth-child(1){background:var(--mint);color:#0d1240}
+.card:nth-child(4){background:var(--coral);color:#0d1240}
+.card h3{font-size:30px;margin-bottom:12px}
+.card p{font-size:17px}
+
+/* prova */
+.proof{background:var(--ink);color:var(--paper)}
+.proof .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:44px;align-items:center}
+.proof h2{max-width:10ch}
+.big{font:800 clamp(80px,14vw,170px)/.85 "Bricolage Grotesque",sans-serif;color:var(--yellow);letter-spacing:-.04em}
+.proof p{max-width:38ch;margin-top:14px;color:inherit;opacity:.85}
+
+/* preço */
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;align-items:stretch}
+.offer{background:var(--blue);color:#fff;border:3px solid var(--ink);border-radius:30px;padding:38px;box-shadow:8px 8px 0 var(--ink)}
+.offer small{font-size:17px;font-weight:600;opacity:.9}
+.offer .v{font:800 clamp(64px,10vw,104px)/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;margin:8px 0}
+.offer p{margin-bottom:26px}
+.incl{list-style:none;display:grid;gap:14px;align-content:center}
+.incl li{padding:16px 20px;background:var(--card);border:3px solid var(--ink);border-radius:18px;font-weight:600}
+
+/* faq */
+details{border-bottom:3px solid var(--ink);padding:22px 0}
+summary{cursor:pointer;font:800 clamp(22px,3vw,30px)/1.1 "Bricolage Grotesque",sans-serif;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::after{content:"+";font-size:34px;line-height:.8;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:12px;max-width:60ch;color:var(--muted)}
+
+/* final */
+.final{background:var(--coral);color:#0d1240;text-align:left}
+.final h2{max-width:12ch}
+.final p{font-size:21px;margin-bottom:30px;max-width:40ch}
+footer{padding:30px 0 40px;font-size:15px;color:var(--muted)}
+
+/* loja */
+.shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.pcard{position:relative;background:var(--card);border:3px solid var(--ink);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;box-shadow:6px 6px 0 var(--ink)}
+.prev{background:var(--blue);padding:26px 30px}
+.prev svg{display:block;width:100%;max-width:210px;margin:0 auto}
+.tag{position:absolute;top:14px;right:14px;background:var(--yellow);color:#0d1240;font:800 14px "Bricolage Grotesque",sans-serif;padding:5px 12px;border-radius:999px;border:2px solid #0d1240}
+.pbody{padding:22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.pbody h3{font-size:28px}
+.pbody p{font-size:16px;color:var(--muted)}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw button{width:36px;height:36px;border-radius:50%;border:3px solid var(--ink);cursor:pointer;background:var(--c)}
+.sw button.mix{background:conic-gradient(#ffd60a 0 25%,#ff5a4e 0 50%,#7ce3b5 0 75%,#fff 0)}
+.sw button[aria-pressed="true"]{outline:3px solid var(--blue);outline-offset:3px}
+.cn{font-size:15px;font-weight:600}
+.pprice{margin-top:auto;font:800 40px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em}
+.pprice small{display:block;font:400 15px Figtree,sans-serif;color:var(--muted);letter-spacing:0;margin-top:4px}
+.pbody .btn{width:100%;text-align:center;cursor:pointer;font-size:17px}
+.cartbtn{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--yellow);color:#0d1240;border:3px solid #0d1240;box-shadow:4px 4px 0 #0d1240;border-radius:999px;padding:12px 20px;font:800 17px "Bricolage Grotesque",sans-serif;cursor:pointer}
+.cartbtn b{display:inline-block;min-width:26px;margin-left:8px;background:#0d1240;color:#ffd60a;border-radius:999px;padding:1px 8px;text-align:center}
+.cartbtn.bump{animation:bump .35s}
+@keyframes bump{50%{transform:scale(1.14)}}
+.ov{position:fixed;inset:0;background:rgba(13,18,64,.6);z-index:50;opacity:0;pointer-events:none;transition:opacity .25s}
+.ov.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;right:0;width:min(440px,100%);z-index:60;background:var(--paper);border-left:3px solid var(--ink);transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));overflow-y:auto;visibility:hidden}
+.drawer.on{transform:none;visibility:visible}
+.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.dh h3{font-size:34px}
+.x{background:none;border:3px solid var(--ink);color:var(--ink);width:42px;height:42px;border-radius:50%;font-size:22px;cursor:pointer}
+.items{display:grid;gap:12px;margin-bottom:16px}
+.it{background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:14px;display:grid;gap:8px}
+.it b{font:800 19px "Bricolage Grotesque",sans-serif}
+.it .r{display:flex;justify-content:space-between;align-items:center;font-weight:600}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:34px;height:34px;border-radius:50%;border:3px solid var(--ink);background:var(--yellow);color:#0d1240;font-weight:800;font-size:18px;cursor:pointer}
+.empty{padding:26px 6px;color:var(--muted)}
+.pay{display:grid;gap:8px;margin:6px 0 12px}
+.pay label{display:flex;gap:10px;align-items:center;background:var(--card);border:3px solid var(--ink);border-radius:14px;padding:12px 14px;font-weight:600;cursor:pointer}
+.nm{width:100%;font:inherit;padding:13px 14px;border:3px solid var(--ink);border-radius:14px;background:var(--card);color:var(--ink);margin-bottom:14px}
+.tot{display:flex;justify-content:space-between;align-items:baseline;font:800 22px "Bricolage Grotesque",sans-serif;margin-bottom:6px}
+.tot span:last-child{font-size:34px}
+.dn{font-size:14px;color:var(--muted);margin:10px 0 14px}
+.drawer .btn{width:100%;text-align:center;cursor:pointer}
+.drawer .btn[disabled]{opacity:.5;cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){.drawer,.ov{transition:none}.cartbtn.bump{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="peg" viewBox="0 0 30 110">
+    <rect x="3" y="2" width="11" height="106" rx="5" fill="currentColor" stroke="#0d1240" stroke-width="3"/>
+    <rect x="16" y="2" width="11" height="106" rx="5" fill="currentColor" stroke="#0d1240" stroke-width="3"/>
+    <rect x="1" y="44" width="28" height="12" rx="6" fill="#c9ccd6" stroke="#0d1240" stroke-width="3"/>
+  </symbol>
+</svg>
+
+<header class="hero">
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#top">Pegada</a>
+      <a class="btn" href="#comprar">Quero o meu</a>
+    </nav>
+    <h1 id="top">Roupa no varal. Nenhuma no chão.</h1>
+    <p class="lead">Prendedores com mola de aço e corpo reforçado, feitos para segurar o vento forte, o sol e a lavagem da semana inteira.</p>
+    <div class="cta">
+      <a class="btn" href="#comprar">Garantir meu kit</a>
+      <a class="btn ghost" href="#porque">Ver por que não soltam</a>
+    </div>
+    <div class="line" aria-hidden="true">
+      <div class="cloth" style="left:4%;color:#ffd60a;animation-delay:.1s"><svg viewBox="0 0 150 190"><use href="#peg" x="60" y="-8" width="30" height="110"/><path d="M10 40h130l-8 140H18z" fill="currentColor" stroke="#0d1240" stroke-width="4"/></svg></div>
+      <div class="cloth" style="left:26%;color:#ff5a4e;animation-delay:.5s"><svg viewBox="0 0 150 190"><use href="#peg" x="60" y="-8" width="30" height="110"/><path d="M10 40h130l-8 110H18z" fill="currentColor" stroke="#0d1240" stroke-width="4"/></svg></div>
+      <div class="cloth" style="left:48%;color:#7ce3b5;animation-delay:.9s"><svg viewBox="0 0 150 190"><use href="#peg" x="60" y="-8" width="30" height="110"/><path d="M10 40h130l-8 140H18z" fill="currentColor" stroke="#0d1240" stroke-width="4"/></svg></div>
+      <div class="cloth" style="left:70%;color:#fff;animation-delay:.3s"><svg viewBox="0 0 150 190"><use href="#peg" x="60" y="-8" width="30" height="110"/><path d="M10 40h130l-8 120H18z" fill="currentColor" stroke="#0d1240" stroke-width="4"/></svg></div>
+    </div>
+  </div>
+</header>
+
+<div class="facts">
+  <div class="wrap">
+    <div class="fact"><b>100 peças</b><span>por kit, em 4 cores</span></div>
+    <div class="fact"><b>Aço inox</b><span>mola que não enferruja</span></div>
+    <div class="fact"><b>Frete</b><span>combinado pelo WhatsApp</span></div>
+    <div class="fact"><b>Pix ou 3x</b><span>no cartão de crédito</span></div>
+  </div>
+</div>
+
+<section id="porque">
+  <div class="wrap">
+    <h2>Seis motivos para trocar o seu.</h2>
+    <p class="sub">Todo mundo já perdeu camiseta para o vento. Cada detalhe do Pegada nasceu de um problema real de varal.</p>
+    <div class="grid">
+      <div class="card"><h3>Pega firme</h3><p>Mola forte e dentes arredondados seguram de meia a toalha de banho, sem escorregar.</p></div>
+      <div class="card"><h3>Não enferruja</h3><p>Mola de aço inox: não deixa mancha laranja na roupa branca, nem depois de meses na chuva.</p></div>
+      <div class="card"><h3>Aguenta o sol</h3><p>Plástico com proteção UV. Não racha, não desbota e não vira pó no segundo verão.</p></div>
+      <div class="card"><h3>Não marca a roupa</h3><p>As pontas largas distribuem a pressão e deixam o tecido sem vinco.</p></div>
+      <div class="card"><h3>Fácil de abrir</h3><p>Abre com um dedo, até com a mão molhada ou cheia de sabão.</p></div>
+      <div class="card"><h3>Cores para separar</h3><p>Uma cor para cada pessoa da casa. Acabou a discussão sobre de quem é a toalha.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="proof">
+  <div class="wrap">
+    <div>
+      <div class="big">0</div>
+    </div>
+    <div>
+      <h2>Zero roupa no chão.</h2>
+      <p>É a promessa do Pegada. Se um prendedor do kit soltar sozinho, a gente troca o kit inteiro.</p>
+    </div>
+  </div>
+</section>
+
+<section id="comprar">
+  <div class="wrap">
+    <h2>Escolha seu kit.</h2>
+    <p class="sub">Escolha a cor, adicione ao carrinho e finalize o pedido. Pix ou 3x no cartão.</p>
+    <div class="shop" id="shop"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Perguntas frequentes.</h2>
+    <p class="sub">O que mais perguntam antes de comprar.</p>
+    <details><summary>Serve para roupa pesada?</summary><p>Sim. Segura toalha de banho, jeans e lençol de solteiro. Para peças muito grossas, use dois prendedores nas pontas.</p></details>
+    <details><summary>Aguenta chuva e sol o ano todo?</summary><p>O plástico tem proteção UV e a mola é de aço inox, então os dois resistem a sol e chuva.</p></details>
+    <details><summary>Como faço o pedido?</summary><p>Chame no WhatsApp, confirme o kit e faça o pagamento. Você recebe a confirmação por mensagem.</p></details>
+    <details><summary>E se eu quiser devolver?</summary><p>Avise pelo WhatsApp até 1 dia depois de receber e o valor volta para você.</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Seu varal merece prendedor de verdade.</h2>
+    <p>R$ 70 no Pix, ou 3x de R$ 23,33 no cartão. Chame agora e receba o seu kit.</p>
+    <a class="btn" href="https://wa.me/5513996733397?text=Oi!%20Vi%20o%20site%20da%20Pegada%20e%20quero%20o%20kit%20com%20100%20prendedores%20(R%24%2070).%20Como%20fa%C3%A7o%20o%20pedido%3F" target="_blank" rel="noopener">Chamar no WhatsApp: (13) 99673-3397</a>
+  </div>
+</section>
+
+<footer><div class="wrap">Pegada · Prendedores de roupa. © 2026 Pegada</div></footer>
+
+<button class="cartbtn" id="openCart" type="button">Carrinho<b id="count">0</b></button>
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-label="Carrinho" aria-hidden="true">
+  <div class="dh"><h3>Seu carrinho</h3><button class="x" id="closeCart" type="button" aria-label="Fechar carrinho">×</button></div>
+  <div class="items" id="items"></div>
+  <div class="pay" role="radiogroup" aria-label="Forma de pagamento">
+    <label><input type="radio" name="pay" value="pix" checked> Pix</label>
+    <label><input type="radio" name="pay" value="card"> Cartão de crédito em 3x</label>
+  </div>
+  <input class="nm" id="nome" placeholder="Seu nome" autocomplete="name" aria-label="Seu nome">
+  <div class="tot"><span>Total</span><span id="total">R$ 0,00</span></div>
+  <div id="parc" class="cn"></div>
+  <p class="dn">O pagamento é combinado no WhatsApp. Enviamos a chave Pix ou o link do cartão e confirmamos o pedido por mensagem.</p>
+  <button class="btn" id="checkout" type="button" disabled>Finalizar pelo WhatsApp</button>
+</aside>
+<script>
+(function(){
+var COLORS={mix:{n:"Mix 4 cores",c:["#ffd60a","#ff5a4e","#7ce3b5","#ffffff"]},amarelo:{n:"Amarelo",c:["#ffd60a"]},coral:{n:"Coral",c:["#ff5a4e"]},menta:{n:"Menta",c:["#7ce3b5"]},branco:{n:"Branco",c:["#ffffff"]}};
+var P=[
+{id:"mini",name:"Kit Mini",qty:24,price:32,desc:"Para varal pequeno ou quem mora sozinho."},
+{id:"classico",name:"Kit Clássico",qty:100,price:70,desc:"O mais pedido. Resolve o varal de uma casa.",tag:"Mais vendido"},
+{id:"casa",name:"Kit Casa Cheia",qty:200,price:120,desc:"Família grande, varal grande. Sai mais barato por peça."},
+{id:"pro",name:"Kit Reforçado",qty:50,price:59,desc:"Mola extra forte para toalha, jeans e lençol."}
+];
+var WA="5513996733397";
+var sel={},cart=[];
+var $=function(s){return document.querySelector(s)};
+var brl=function(v){return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"})};
+function pegs(k){var c=COLORS[k].c,o='<svg viewBox="0 0 150 110" aria-hidden="true">';for(var i=0;i<4;i++){o+='<use href="#peg" x="'+(i*40)+'" y="0" width="30" height="110" style="color:'+c[i%c.length]+'"/>';}return o+"</svg>";}
+function card(p){
+ sel[p.id]="mix";
+ var sw="";Object.keys(COLORS).forEach(function(k){sw+='<button type="button" class="'+(k==="mix"?"mix":"")+'" style="--c:'+COLORS[k].c[0]+'" data-k="'+k+'" aria-label="'+COLORS[k].n+'" aria-pressed="'+(k==="mix")+'"></button>';});
+ return '<article class="pcard" data-id="'+p.id+'">'+(p.tag?'<span class="tag">'+p.tag+'</span>':"")+'<div class="prev">'+pegs("mix")+'</div><div class="pbody"><h3>'+p.name+'</h3><p>'+p.qty+' peças. '+p.desc+'</p><div class="sw">'+sw+'</div><div class="cn">Cor: <span class="cname">Mix 4 cores</span></div><div class="pprice">'+brl(p.price)+'<small>ou 3x de '+brl(p.price/3)+' · '+brl(p.price/p.qty)+' por peça</small></div><button class="btn add" type="button">Adicionar ao carrinho</button></div></article>';
+}
+$("#shop").innerHTML=P.map(card).join("");
+$("#shop").addEventListener("click",function(e){
+ var c=e.target.closest(".pcard");if(!c)return;var id=c.dataset.id;
+ var b=e.target.closest(".sw button");
+ if(b){var k=b.dataset.k;sel[id]=k;c.querySelectorAll(".sw button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});c.querySelector(".prev").innerHTML=pegs(k);c.querySelector(".cname").textContent=COLORS[k].n;return;}
+ if(e.target.closest(".add")){add(id,sel[id],e.target.closest(".add"));}
+});
+function add(id,k,btn){
+ var f=cart.filter(function(i){return i.id===id&&i.k===k})[0];
+ if(f)f.q++;else cart.push({id:id,k:k,q:1});
+ draw();var cb=$("#openCart");cb.classList.remove("bump");void cb.offsetWidth;cb.classList.add("bump");
+ var t=btn.textContent;btn.textContent="Adicionado!";setTimeout(function(){btn.textContent=t},1100);
+}
+function prod(id){return P.filter(function(p){return p.id===id})[0]}
+function total(){return cart.reduce(function(s,i){return s+prod(i.id).price*i.q},0)}
+function draw(){
+ var n=cart.reduce(function(s,i){return s+i.q},0);$("#count").textContent=n;
+ $("#items").innerHTML=cart.length?cart.map(function(i,x){var p=prod(i.id);return '<div class="it"><b>'+p.name+'</b><div class="cn">'+p.qty+' peças · '+COLORS[i.k].n+'</div><div class="r"><div class="qty"><button type="button" data-a="-" data-x="'+x+'" aria-label="Diminuir">−</button><span>'+i.q+'</span><button type="button" data-a="+" data-x="'+x+'" aria-label="Aumentar">+</button></div><span>'+brl(p.price*i.q)+'</span></div></div>';}).join(""):'<p class="empty">Seu carrinho está vazio. Escolha um kit para começar.</p>';
+ var t=total();$("#total").textContent=brl(t);$("#checkout").disabled=!cart.length;
+ $("#parc").textContent=document.querySelector("input[name=pay]:checked").value==="card"&&t?"3x de "+brl(t/3)+" no cartão":"";
+}
+$("#items").addEventListener("click",function(e){var b=e.target.closest("button[data-a]");if(!b)return;var i=cart[+b.dataset.x];i.q+=b.dataset.a==="+"?1:-1;if(i.q<1)cart.splice(+b.dataset.x,1);draw();});
+document.querySelectorAll("input[name=pay]").forEach(function(r){r.addEventListener("change",draw)});
+function open(v){$("#drawer").classList.toggle("on",v);$("#ov").classList.toggle("on",v);$("#drawer").setAttribute("aria-hidden",!v);if(v)$("#closeCart").focus();else $("#openCart").focus();}
+$("#openCart").addEventListener("click",function(){open(true)});
+$("#closeCart").addEventListener("click",function(){open(false)});
+$("#ov").addEventListener("click",function(){open(false)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")open(false)});
+$("#checkout").addEventListener("click",function(){
+ var nome=$("#nome").value.trim();if(!nome){$("#nome").focus();$("#nome").placeholder="Digite seu nome para continuar";return;}
+ var t=total(),card=document.querySelector("input[name=pay]:checked").value==="card";
+ var L=["Oi! Quero fazer este pedido na Pegada:",""];
+ cart.forEach(function(i){var p=prod(i.id);L.push("• "+i.q+"x "+p.name+" ("+COLORS[i.k].n+") — "+brl(p.price*i.q));});
+ L.push("","Total: "+brl(t),"Pagamento: "+(card?"cartão de crédito, 3x de "+brl(t/3):"Pix"),"Nome: "+nome);
+ window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(L.join("\n")),"_blank","noopener");
+});
+draw();
+})();
+</script>
+</body>
+</html>
